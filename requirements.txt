@@ -1,0 +1,7 @@
+tensorflow==2.14.1
+tfx==1.22.0
+tensorflow-transform==1.14.0
+tensorflow-data-validation==1.14.0
+tensorflow-model-analysis==1.14.0
+pandas
+numpy

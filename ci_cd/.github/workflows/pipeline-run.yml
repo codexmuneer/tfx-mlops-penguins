@@ -1,0 +1,26 @@
+name: Run TFX pipeline (CI)
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run pipeline
+        run: |
+          python pipeline/run_pipeline.py --data_csv data/penguins.csv --pipeline_root pipeline_output
+      - name: Upload metadata
+        uses: actions/upload-artifact@v3
+        with:
+          name: mlmd
+          path: pipeline/metadata/metadata.db
